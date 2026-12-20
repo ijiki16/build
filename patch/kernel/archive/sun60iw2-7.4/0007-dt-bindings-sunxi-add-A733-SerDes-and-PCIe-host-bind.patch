@@ -1,7 +1,7 @@
 From 56bb1c305016faf63671775d0206034931a436da Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Wed, 21 Oct 2026 05:32:34 +0000
-Subject: [PATCH 07/51] dt-bindings: sunxi: add A733 SerDes and PCIe host
+Subject: [PATCH 07/59] dt-bindings: sunxi: add A733 SerDes and PCIe host
  bindings
 
 ---
@@ -13,7 +13,7 @@ Subject: [PATCH 07/51] dt-bindings: sunxi: add A733 SerDes and PCIe host
 
 diff --git a/Documentation/devicetree/bindings/pci/allwinner,sun60i-a733-pcie.yaml b/Documentation/devicetree/bindings/pci/allwinner,sun60i-a733-pcie.yaml
 new file mode 100644
-index 000000000..1ed56150d
+index 0000000000000..1ed56150d6472
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/pci/allwinner,sun60i-a733-pcie.yaml
 @@ -0,0 +1,161 @@
@@ -180,7 +180,7 @@ index 000000000..1ed56150d
 +    };
 diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-serdes.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-serdes.yaml
 new file mode 100644
-index 000000000..dce7838ab
+index 0000000000000..dce7838ab8cfa
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-serdes.yaml
 @@ -0,0 +1,90 @@

@@ -1,7 +1,7 @@
 From d8b1edd8d6ffdba9ea1521cc9b7385d6051bac87 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 13:17:30 +0000
-Subject: [PATCH 39/51] arm64: dts: allwinner: a733: feed the HDMI PHY from the
+Subject: [PATCH 39/59] arm64: dts: allwinner: a733: feed the HDMI PHY from the
  DCXO
 
 The HDMI PHY PLL is calculated from the rate of its "clk_dcxo" input,
@@ -20,7 +20,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 8655bbfbf..a05755629 100644
+index 8655bbfbf41e9..a05755629cee6 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -633,7 +633,7 @@ hdmi0: hdmi@5520000 {

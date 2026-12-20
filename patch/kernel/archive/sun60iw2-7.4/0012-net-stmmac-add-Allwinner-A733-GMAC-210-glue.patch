@@ -1,7 +1,7 @@
 From b14cbb33a230aab3c1de32812e6db28dc2fd88fe Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Wed, 21 Oct 2026 06:02:02 +0000
-Subject: [PATCH 12/51] net: stmmac: add Allwinner A733 GMAC-210 glue
+Subject: [PATCH 12/59] net: stmmac: add Allwinner A733 GMAC-210 glue
 
 ---
  drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
@@ -11,7 +11,7 @@ Subject: [PATCH 12/51] net: stmmac: add Allwinner A733 GMAC-210 glue
  create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749..974873794 100644
+index c6559e749c0ce..9748737940162 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
 +++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
 @@ -310,6 +310,17 @@ config DWMAC_SUN55I
@@ -33,7 +33,7 @@ index c6559e749..974873794 100644
  	tristate "T-HEAD dwmac support"
  	depends on OF && (ARCH_THEAD || COMPILE_TEST)
 diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b7..a106d6d1d 100644
+index b16a456b730ec..a106d6d1d1e60 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/Makefile
 +++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
 @@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
@@ -46,7 +46,7 @@ index b16a456b7..a106d6d1d 100644
  obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
 new file mode 100644
-index 000000000..26c0b783f
+index 0000000000000..26c0b783fc151
 --- /dev/null
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
 @@ -0,0 +1,156 @@

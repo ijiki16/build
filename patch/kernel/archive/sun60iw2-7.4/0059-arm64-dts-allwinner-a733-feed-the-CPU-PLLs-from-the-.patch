@@ -1,0 +1,28 @@
+From 06650130af0971af4c346f64c05d0b04f510ee01 Mon Sep 17 00:00:00 2001
+From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
+Date: Sun, 20 Dec 2026 14:40:28 +0000
+Subject: [PATCH 59/59] arm64: dts: allwinner: a733: feed the CPU PLLs from the
+ crystal
+
+The CPU PLLs use the main crystal (DCXO) as their reference, not the
+24 MHz system clock. The manual lists 26 MHz as the reference clock, and
+26 MHz times the N factor of 39 matches the measured 1012 MHz.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index d052818cae9d0..7cb231db88463 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -141,7 +141,7 @@ ccu: clock-controller@2002000 {
+ 		ccu_cpupll: clock-controller@8870000 {
+ 			compatible = "allwinner,sun60i-a733-cpupll";
+ 			reg = <0x8870000 0x3034>;
+-			clocks = <&osc24M>;
++			clocks = <&dcxo>;
+ 			clock-names = "hosc";
+ 			#clock-cells = <1>;
+ 			#reset-cells = <1>;

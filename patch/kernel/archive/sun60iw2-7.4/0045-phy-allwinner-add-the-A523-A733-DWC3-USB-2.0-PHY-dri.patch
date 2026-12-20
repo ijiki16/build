@@ -1,7 +1,7 @@
 From 6f1db21326222180b10ef82fc7918bd619952b1e Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 03:58:06 +0000
-Subject: [PATCH 45/51] phy: allwinner: add the A523/A733 DWC3 USB 2.0 PHY
+Subject: [PATCH 45/59] phy: allwinner: add the A523/A733 DWC3 USB 2.0 PHY
  driver
 
 Add the vendor USB 2.0 PHY driver for the DWC3 controller, taken from
@@ -21,7 +21,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 drivers/phy/allwinner/phy-sunxi-plat.c
 
 diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfig
-index 6deea283c..ccda7c8d2 100644
+index 6deea283c7156..ccda7c8d244f5 100644
 --- a/drivers/phy/allwinner/Kconfig
 +++ b/drivers/phy/allwinner/Kconfig
 @@ -19,6 +19,15 @@ config PHY_SUN4I_USB
@@ -41,7 +41,7 @@ index 6deea283c..ccda7c8d2 100644
  	tristate "Allwinner A31 MIPI D-PHY Support"
  	depends on ARCH_SUNXI || COMPILE_TEST
 diff --git a/drivers/phy/allwinner/Makefile b/drivers/phy/allwinner/Makefile
-index f044b2b6e..b167c8b1c 100644
+index f044b2b6e0fa9..b167c8b1c68b0 100644
 --- a/drivers/phy/allwinner/Makefile
 +++ b/drivers/phy/allwinner/Makefile
 @@ -1,5 +1,6 @@
@@ -53,7 +53,7 @@ index f044b2b6e..b167c8b1c 100644
  obj-$(CONFIG_PHY_SUN50I_USB3)		+= phy-sun50i-usb3.o
 diff --git a/drivers/phy/allwinner/phy-sunxi-plat.c b/drivers/phy/allwinner/phy-sunxi-plat.c
 new file mode 100644
-index 000000000..15c423265
+index 0000000000000..15c423265bc02
 --- /dev/null
 +++ b/drivers/phy/allwinner/phy-sunxi-plat.c
 @@ -0,0 +1,463 @@

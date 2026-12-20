@@ -1,7 +1,7 @@
 From cd5e7d6078312e5e330f9cbd597a512a031c01cd Mon Sep 17 00:00:00 2001
 From: Jerome Brunet <jbrunet@baylibre.com>
 Date: Thu, 10 Sep 2026 11:31:09 +0200
-Subject: [PATCH 30/51] mfd: axp20x-i2c: Fix i2c instantiation
+Subject: [PATCH 30/59] mfd: axp20x-i2c: Fix i2c instantiation
 
 Apparently this device never really supported i2c instantiation via
 sysfs, because the driver does not even look at the i2c device data,
@@ -23,7 +23,7 @@ Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
  4 files changed, 15 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/mfd/axp20x-i2c.c b/drivers/mfd/axp20x-i2c.c
-index 9ddc73b8a..aac4fe03f 100644
+index 9ddc73b8af435..aac4fe03f7dd0 100644
 --- a/drivers/mfd/axp20x-i2c.c
 +++ b/drivers/mfd/axp20x-i2c.c
 @@ -35,6 +35,7 @@ static int axp20x_i2c_probe(struct i2c_client *i2c)
@@ -65,7 +65,7 @@ index 9ddc73b8a..aac4fe03f 100644
  };
  MODULE_DEVICE_TABLE(i2c, axp20x_i2c_id);
 diff --git a/drivers/mfd/axp20x-rsb.c b/drivers/mfd/axp20x-rsb.c
-index dfc665f69..e48cae751 100644
+index dfc665f696bd0..e48cae751fb1f 100644
 --- a/drivers/mfd/axp20x-rsb.c
 +++ b/drivers/mfd/axp20x-rsb.c
 @@ -35,6 +35,7 @@ static int axp20x_rsb_probe(struct sunxi_rsb_device *rdev)
@@ -77,7 +77,7 @@ index dfc665f69..e48cae751 100644
  	if (ret)
  		return ret;
 diff --git a/drivers/mfd/axp20x.c b/drivers/mfd/axp20x.c
-index 4d770e718..de6946d4b 100644
+index 4d770e7187160..de6946d4bb132 100644
 --- a/drivers/mfd/axp20x.c
 +++ b/drivers/mfd/axp20x.c
 @@ -1267,7 +1267,6 @@ int axp20x_match_device(struct axp20x_dev *axp20x)
@@ -89,7 +89,7 @@ index 4d770e718..de6946d4b 100644
  	case AXP152_ID:
  		axp20x->nr_cells = ARRAY_SIZE(axp152_cells);
 diff --git a/include/linux/mfd/axp20x.h b/include/linux/mfd/axp20x.h
-index b352661d9..1badb4868 100644
+index b352661d99a15..1badb4868d17f 100644
 --- a/include/linux/mfd/axp20x.h
 +++ b/include/linux/mfd/axp20x.h
 @@ -997,8 +997,7 @@ static inline int axp20x_read_variable_width(struct regmap *regmap,

@@ -1,7 +1,7 @@
 From e343c306812d2a1d6e5525708cf736e7abd6193c Mon Sep 17 00:00:00 2001
 From: Suyuan Wang <stevewong@hust.edu.cn>
 Date: Sat, 21 Nov 2026 15:47:19 +0000
-Subject: [PATCH 53/55] drm/imagination: Destroy the common FW object when HWRT
+Subject: [PATCH 53/59] drm/imagination: Destroy the common FW object when HWRT
  data setup fails
 
 If hwrt_data_init_fw_structure() fails in pvr_hwrt_dataset_create(),
@@ -49,6 +49,3 @@ index 05c68c78da229..6057f8dd1eaf4 100644
  err_fini_kernel_structure:
  	hwrt_fini_kernel_structure(hwrt);
  
--- 
-2.53.0
-

@@ -1,7 +1,7 @@
 From 1cccfbd5296f34ee87c60344f75bbb36a59c3bb5 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Tue, 17 Nov 2026 22:14:59 +0000
-Subject: [PATCH 27/51] arm64: dts: allwinner: add OrangePi 4 Pro SD-card
+Subject: [PATCH 27/59] arm64: dts: allwinner: add OrangePi 4 Pro SD-card
  variant
 
 The OrangePi 4 Pro dts targets an NVMe rootfs and leaves the SD slot
@@ -59,7 +59,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 
 diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index d8e10033b..ba0832a70 100644
+index d8e10033b0924..ba0832a70a3e9 100644
 --- a/arch/arm64/boot/dts/allwinner/Makefile
 +++ b/arch/arm64/boot/dts/allwinner/Makefile
 @@ -69,3 +69,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
@@ -69,7 +69,7 @@ index d8e10033b..ba0832a70 100644
 +dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-orangepi-4-pro-sd.dtb
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 new file mode 100644
-index 000000000..9d6f8b77f
+index 0000000000000..9d6f8b77f5ffe
 --- /dev/null
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 @@ -0,0 +1,171 @@

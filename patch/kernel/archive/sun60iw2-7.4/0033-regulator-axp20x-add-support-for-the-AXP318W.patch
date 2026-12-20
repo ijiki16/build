@@ -1,7 +1,7 @@
 From ef392a3cec961cf378ac0b9695b9aaec9f26490c Mon Sep 17 00:00:00 2001
 From: Andre Przywara <andre.przywara@arm.com>
 Date: Thu, 10 Sep 2026 11:31:12 +0200
-Subject: [PATCH 33/51] regulator: axp20x: add support for the AXP318W
+Subject: [PATCH 33/59] regulator: axp20x: add support for the AXP318W
 
 The X-Powers AXP318W is a typical PMIC from X-Powers, featuring nine
 DC/DC converters and 28 LDOs, on the regulator side.
@@ -28,7 +28,7 @@ Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
  1 file changed, 310 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
-index e88da44aa..3952d3503 100644
+index e88da44aa2a0d..3952d35037350 100644
 --- a/drivers/regulator/axp20x-regulator.c
 +++ b/drivers/regulator/axp20x-regulator.c
 @@ -138,6 +138,29 @@

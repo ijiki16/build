@@ -1,7 +1,7 @@
 From 0ca0169d4e8c8dc59b9d29dbc62cd7be4f40a487 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Tue, 20 Oct 2026 15:51:57 +0000
-Subject: [PATCH 03/51] thermal: sun8i: Add support for the Allwinner A733 THS
+Subject: [PATCH 03/59] thermal: sun8i: Add support for the Allwinner A733 THS
 
 The A733 THS is H616-family compatible: five sensors, bus clock and
 reset, 24 MHz module clock, same register set and programming.
@@ -18,7 +18,7 @@ neighbouring words.
  2 files changed, 95 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
-index 3e61689f6..65171951e 100644
+index 3e61689f6dd41..65171951e202e 100644
 --- a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
 +++ b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
 @@ -24,6 +24,7 @@ properties:
@@ -38,7 +38,7 @@ index 3e61689f6..65171951e 100644
      then:
        properties:
 diff --git a/drivers/thermal/sun8i_thermal.c b/drivers/thermal/sun8i_thermal.c
-index b3f551e02..45a7a0687 100644
+index b3f551e028861..45a7a0687df55 100644
 --- a/drivers/thermal/sun8i_thermal.c
 +++ b/drivers/thermal/sun8i_thermal.c
 @@ -25,7 +25,7 @@

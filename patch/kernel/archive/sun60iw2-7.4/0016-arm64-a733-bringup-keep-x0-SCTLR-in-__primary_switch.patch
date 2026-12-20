@@ -1,7 +1,7 @@
 From 1ce51ec99a38d665fea3246620294049aabc6350 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Thu, 22 Oct 2026 11:05:27 +0000
-Subject: [PATCH 16/51] arm64/a733 bringup: keep x0 (SCTLR) in
+Subject: [PATCH 16/59] arm64/a733 bringup: keep x0 (SCTLR) in
  __primary_switch; uart_putc uses scratch regs
 
 The extra dcache_clean_poc calls added in 7b47969ae clobbered x0
@@ -22,7 +22,7 @@ reaches start_kernel and boots to the rootfs mount.
  1 file changed, 3 insertions(+), 13 deletions(-)
 
 diff --git a/arch/arm64/kernel/head.S b/arch/arm64/kernel/head.S
-index 9700a8e3e..88ab6ab7a 100644
+index 9700a8e3e973d..88ab6ab7a600d 100644
 --- a/arch/arm64/kernel/head.S
 +++ b/arch/arm64/kernel/head.S
 @@ -83,9 +83,9 @@

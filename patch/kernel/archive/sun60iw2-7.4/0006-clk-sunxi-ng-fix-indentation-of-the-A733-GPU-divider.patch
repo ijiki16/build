@@ -1,7 +1,7 @@
 From dcb3b74457608e30ab0545d013361237046abdf2 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Tue, 20 Oct 2026 20:03:57 +0000
-Subject: [PATCH 06/51] clk: sunxi-ng: fix indentation of the A733 GPU divider
+Subject: [PATCH 06/59] clk: sunxi-ng: fix indentation of the A733 GPU divider
  table
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 06/51] clk: sunxi-ng: fix indentation of the A733 GPU divider
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-index 41483ec02..14a0818f9 100644
+index 41483ec020ebb..14a0818f968c6 100644
 --- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 @@ -957,10 +957,10 @@ static SUNXI_CCU_GATE(npu_bus_clk, "npu-gate",

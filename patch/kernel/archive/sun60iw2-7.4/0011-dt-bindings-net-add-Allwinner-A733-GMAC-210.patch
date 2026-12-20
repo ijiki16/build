@@ -1,7 +1,7 @@
 From 46557c684537789f1baf4dce14f7b67d2087fe72 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Wed, 21 Oct 2026 06:02:02 +0000
-Subject: [PATCH 11/51] dt-bindings: net: add Allwinner A733 GMAC-210
+Subject: [PATCH 11/59] dt-bindings: net: add Allwinner A733 GMAC-210
 
 ---
  .../net/allwinner,sun60i-a733-gmac.yaml       | 140 ++++++++++++++++++
@@ -11,7 +11,7 @@ Subject: [PATCH 11/51] dt-bindings: net: add Allwinner A733 GMAC-210
 
 diff --git a/Documentation/devicetree/bindings/net/allwinner,sun60i-a733-gmac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun60i-a733-gmac.yaml
 new file mode 100644
-index 000000000..3bee4c176
+index 0000000000000..3bee4c1767c0b
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/net/allwinner,sun60i-a733-gmac.yaml
 @@ -0,0 +1,140 @@
@@ -156,7 +156,7 @@ index 000000000..3bee4c176
 +        };
 +    };
 diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
-index 2c4842404..241e5e760 100644
+index 2c4842404bf67..241e5e7604f43 100644
 --- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
 +++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
 @@ -58,6 +58,7 @@ properties:

@@ -1,7 +1,7 @@
 From 2d8f333a55c0345e30c7ee119871effe5b3ac850 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 17:09:09 +0000
-Subject: [PATCH 51/51] arm64: dts: allwinner: orangepi-4-pro: blue OTG port in
+Subject: [PATCH 51/59] arm64: dts: allwinner: orangepi-4-pro: blue OTG port in
  peripheral mode
 
 The blue OTG port's USB 2.0 lines belong to USB0. Add its MUSB
@@ -18,7 +18,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 28 insertions(+), 4 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
-index 978ed331a..097080a0e 100644
+index 978ed331aa52c..097080a0e75e9 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 @@ -51,7 +51,10 @@ reg_usb1_vbus: regulator-usb1-vbus {

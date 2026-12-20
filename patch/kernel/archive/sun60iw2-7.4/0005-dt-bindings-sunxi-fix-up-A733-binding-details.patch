@@ -1,7 +1,7 @@
 From 3d37ecc31ec612077facbaa3da9eb23b762a9c46 Mon Sep 17 00:00:00 2001
 From: rebase <rebase@localhost>
 Date: Tue, 17 Nov 2026 15:29:59 +0000
-Subject: [PATCH 05/51] dt-bindings: sunxi: fix up A733 binding details
+Subject: [PATCH 05/59] dt-bindings: sunxi: fix up A733 binding details
 
 - declare clocks/clock-names at the top level of the CCU binding so
   additionalProperties: false works as intended
@@ -27,7 +27,7 @@ Subject: [PATCH 05/51] dt-bindings: sunxi: fix up A733 binding details
  8 files changed, 161 insertions(+), 92 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
-index 28437c47a..6257870e2 100644
+index 28437c47ac01b..6257870e2594e 100644
 --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
 +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
 @@ -1023,6 +1023,11 @@ properties:
@@ -43,7 +43,7 @@ index 28437c47a..6257870e2 100644
          items:
            - const: xunlong,orangepi-lite
 diff --git a/Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml b/Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
-index c2ff84a65..e608c564e 100644
+index c2ff84a650463..e608c564e2652 100644
 --- a/Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
 +++ b/Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
 @@ -26,44 +26,20 @@ properties:
@@ -199,7 +199,7 @@ index c2ff84a65..e608c564e 100644
          #reset-cells = <1>;
      };
 diff --git a/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
-index d7d0ba32c..b4a2b2d68 100644
+index d7d0ba32ced4d..b4a2b2d68caab 100644
 --- a/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
 +++ b/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
 @@ -126,9 +126,7 @@ allOf:
@@ -232,7 +232,7 @@ index d7d0ba32c..b4a2b2d68 100644
        properties:
          compatible:
 diff --git a/Documentation/devicetree/bindings/rtc/allwinner,sun6i-a31-rtc.yaml b/Documentation/devicetree/bindings/rtc/allwinner,sun6i-a31-rtc.yaml
-index ebe35f893..87e9d96b7 100644
+index ebe35f893f8cf..87e9d96b77440 100644
 --- a/Documentation/devicetree/bindings/rtc/allwinner,sun6i-a31-rtc.yaml
 +++ b/Documentation/devicetree/bindings/rtc/allwinner,sun6i-a31-rtc.yaml
 @@ -27,6 +27,7 @@ properties:
@@ -294,7 +294,7 @@ index ebe35f893..87e9d96b7 100644
      then:
        properties:
 diff --git a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
-index 65171951e..f14d639bb 100644
+index 65171951e202e..f14d639bb24f8 100644
 --- a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
 +++ b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
 @@ -72,8 +72,6 @@ allOf:
@@ -334,7 +334,7 @@ index 65171951e..f14d639bb 100644
        not:
          properties:
 diff --git a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
-index 67c744fc3..3d2361335 100644
+index 67c744fc3303b..3d23613355762 100644
 --- a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
 +++ b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
 @@ -10,9 +10,6 @@ maintainers:
@@ -431,7 +431,7 @@ index 67c744fc3..3d2361335 100644
  unevaluatedProperties: false
  
 diff --git a/MAINTAINERS b/MAINTAINERS
-index d73899016..9814a5cf4 100644
+index d738990161bd0..9814a5cf4db98 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -2606,7 +2606,7 @@ F:	drivers/pinctrl/sunxi/
@@ -444,7 +444,7 @@ index d73899016..9814a5cf4 100644
  ARM/ALPHASCALE ARCHITECTURE
  M:	Krzysztof Kozlowski <krzk@kernel.org>
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index f09621b6c..24596f040 100644
+index f09621b6cb719..24596f0409475 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -260,6 +260,7 @@ watchdog: watchdog@2050000 {

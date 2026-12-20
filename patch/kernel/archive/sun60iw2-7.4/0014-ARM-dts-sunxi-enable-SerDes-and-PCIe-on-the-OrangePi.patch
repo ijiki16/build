@@ -1,7 +1,7 @@
 From e8a680bc11e88ead27d632b1ed9ef2326124df60 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Wed, 21 Oct 2026 13:51:29 +0000
-Subject: [PATCH 14/51] ARM: dts: sunxi: enable SerDes and PCIe on the OrangePi
+Subject: [PATCH 14/59] ARM: dts: sunxi: enable SerDes and PCIe on the OrangePi
  4 Pro
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 14/51] ARM: dts: sunxi: enable SerDes and PCIe on the OrangePi
  1 file changed, 37 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index 26d24d939..745bbdbc7 100644
+index 26d24d93955fe..745bbdbc7cfd8 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 @@ -27,12 +27,49 @@ reg_gmac3v3: regulator-gmac-3v3 {

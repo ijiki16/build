@@ -1,7 +1,7 @@
 From d7021c0a6ae7a4990b9f9c80183dc2ea03d7a2d3 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 15:57:07 +0000
-Subject: [PATCH 48/51] dmaengine: sun6i-dma: use high addresses for data
+Subject: [PATCH 48/59] dmaengine: sun6i-dma: use high addresses for data
  buffers
 
 Controllers with high address bits can reach memory above 4 GiB, but
@@ -19,7 +19,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 12 insertions(+)
 
 diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 3b849833e..c760983fd 100644
+index 3b849833e08f4..c760983fd3d06 100644
 --- a/drivers/dma/sun6i-dma.c
 +++ b/drivers/dma/sun6i-dma.c
 @@ -1441,6 +1441,18 @@ static int sun6i_dma_probe(struct platform_device *pdev)

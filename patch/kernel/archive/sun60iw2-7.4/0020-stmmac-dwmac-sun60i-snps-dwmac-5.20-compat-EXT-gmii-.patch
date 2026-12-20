@@ -1,7 +1,7 @@
 From 5b6b6ef36ff23ca3d4cc0ed28aac14ea6f0b269c Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Sat, 7 Nov 2026 12:13:59 +0000
-Subject: [PATCH 20/51] stmmac/dwmac-sun60i: snps,dwmac-5.20 compat + EXT gmii
+Subject: [PATCH 20/59] stmmac/dwmac-sun60i: snps,dwmac-5.20 compat + EXT gmii
  clock + PHY reset - MDIO was reading wrong core type (DWMAC100 vs real GMAC4,
  Synopsys 0x53) dts/opi4pro: drop init=/bin/sh, restore normal sysvinit/OpenRC
  boot
@@ -33,7 +33,7 @@ Subject: [PATCH 20/51] stmmac/dwmac-sun60i: snps,dwmac-5.20 compat + EXT gmii
  create mode 100644 include/linux/a733-snap.h
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index f13f2d4a2..d7131f974 100644
+index f13f2d4a23aa0..d7131f974e525 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 @@ -33,7 +33,7 @@ chosen {
@@ -57,7 +57,7 @@ index f13f2d4a2..d7131f974 100644
  	};
  };
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 1cce17c13..76da77b04 100644
+index 1cce17c1394cf..76da77b048392 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -423,7 +423,7 @@ mmc2: mmc@4022000 {
@@ -70,7 +70,7 @@ index 1cce17c13..76da77b04 100644
  			      <0x4508000 0x1000>;
  			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH>,
 diff --git a/arch/arm64/kernel/head.S b/arch/arm64/kernel/head.S
-index f531f383b..bbfe6aac1 100644
+index f531f383b6dcf..bbfe6aac117bc 100644
 --- a/arch/arm64/kernel/head.S
 +++ b/arch/arm64/kernel/head.S
 @@ -84,7 +84,12 @@
@@ -108,7 +108,7 @@ index f531f383b..bbfe6aac1 100644
  	ret
  SYM_FUNC_END(__enable_mmu)
 diff --git a/arch/arm64/kernel/pi/map_kernel.c b/arch/arm64/kernel/pi/map_kernel.c
-index ba539c110..3550cf818 100644
+index ba539c1102da6..3550cf81831aa 100644
 --- a/arch/arm64/kernel/pi/map_kernel.c
 +++ b/arch/arm64/kernel/pi/map_kernel.c
 @@ -26,6 +26,10 @@ extern void idmap_cpu_replace_ttbr1(phys_addr_t pgdir);
@@ -123,7 +123,7 @@ index ba539c110..3550cf818 100644
  }
  
 diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
-index 1f9ae3d6c..943e9927c 100644
+index 1f9ae3d6c6792..943e9927c8b0b 100644
 --- a/arch/arm64/kernel/setup.c
 +++ b/arch/arm64/kernel/setup.c
 @@ -28,6 +28,7 @@
@@ -285,7 +285,7 @@ index 1f9ae3d6c..943e9927c 100644
  	paging_init();
  	a733_fix_putc('P'); a733_fix_putc('2');
 diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
-index 014b163ce..be14607fe 100644
+index 014b163ce6584..be14607fef3fa 100644
 --- a/arch/arm64/kernel/smp.c
 +++ b/arch/arm64/kernel/smp.c
 @@ -201,6 +201,8 @@ asmlinkage notrace void secondary_start_kernel(void)
@@ -298,7 +298,7 @@ index 014b163ce..be14607fe 100644
  	 * All kernel threads share the same mm context; grab a
  	 * reference and switch to it.
 diff --git a/drivers/base/core.c b/drivers/base/core.c
-index cbe05197d..57a3e3428 100644
+index cbe05197d4a0b..57a3e34285f55 100644
 --- a/drivers/base/core.c
 +++ b/drivers/base/core.c
 @@ -13,6 +13,7 @@
@@ -336,7 +336,7 @@ index cbe05197d..57a3e3428 100644
  		if (!device_link_test(link, DL_FLAG_MANAGED))
  			continue;
 diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 521232519..dba92f3fd 100644
+index 52123251965de..dba92f3fde0fd 100644
 --- a/drivers/base/dd.c
 +++ b/drivers/base/dd.c
 @@ -20,6 +20,7 @@
@@ -411,7 +411,7 @@ index 521232519..dba92f3fd 100644
  		drv->bus->name, __func__, drv->name);
  	goto done;
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4d2cc86bf..5eff0ca3c 100644
+index 4d2cc86bfbeb6..5eff0ca3c5971 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
 @@ -1249,6 +1249,15 @@ int clk_prepare(struct clk *clk)
@@ -453,7 +453,7 @@ index 4d2cc86bf..5eff0ca3c 100644
  	    "Enabling unprepared %s\n", core->name))
  		return -ESHUTDOWN;
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-index 14a0818f9..0ebec76f3 100644
+index 14a0818f968c6..0ebec76f32122 100644
 --- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 @@ -11,6 +11,7 @@
@@ -491,7 +491,7 @@ index 14a0818f9..0ebec76f3 100644
  }
  
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
-index 26c0b783f..b8846ae6e 100644
+index 26c0b783fc151..b8846ae6e4c5b 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
 @@ -55,7 +55,11 @@ static int sun60i_gmac_syscfg(struct device *dev, void __iomem *syscfg_base,
@@ -508,7 +508,7 @@ index 26c0b783f..b8846ae6e 100644
  		break;
  	case PHY_INTERFACE_MODE_RMII:
 diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index bbb02458a..b6c12482d 100644
+index bbb02458af58f..b6c12482dc31f 100644
 --- a/drivers/pci/controller/dwc/pcie-designware-host.c
 +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
 @@ -8,6 +8,7 @@
@@ -559,7 +559,7 @@ index bbb02458a..b6c12482d 100644
  	dw_pcie_dbi_ro_wr_dis(pci);
  
 diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-index 6d788aa00..f9a0e36a8 100644
+index 6d788aa000117..f9a0e36a8913a 100644
 --- a/drivers/pci/controller/dwc/pcie-designware.h
 +++ b/drivers/pci/controller/dwc/pcie-designware.h
 @@ -472,6 +472,7 @@ struct dw_pcie_rp {
@@ -571,7 +571,7 @@ index 6d788aa00..f9a0e36a8 100644
  
  struct dw_pcie_ep_ops {
 diff --git a/drivers/pci/controller/dwc/pcie-sun60i-a733.c b/drivers/pci/controller/dwc/pcie-sun60i-a733.c
-index 7e683c220..1c04a292d 100644
+index 7e683c2200b87..1c04a292d9cd1 100644
 --- a/drivers/pci/controller/dwc/pcie-sun60i-a733.c
 +++ b/drivers/pci/controller/dwc/pcie-sun60i-a733.c
 @@ -11,18 +11,22 @@
@@ -1005,7 +1005,7 @@ index 7e683c220..1c04a292d 100644
  }
  
 diff --git a/drivers/phy/allwinner/phy-sun60i-a733-serdes.c b/drivers/phy/allwinner/phy-sun60i-a733-serdes.c
-index d942e689b..5ae5116c4 100644
+index d942e689b4fec..5ae5116c42d78 100644
 --- a/drivers/phy/allwinner/phy-sun60i-a733-serdes.c
 +++ b/drivers/phy/allwinner/phy-sun60i-a733-serdes.c
 @@ -11,7 +11,10 @@
@@ -1138,7 +1138,7 @@ index d942e689b..5ae5116c4 100644
  }
  
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c
-index a6048f480..5303d05c1 100644
+index a6048f4807e4e..5303d05c16176 100644
 --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c
 +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c
 @@ -6,6 +6,7 @@
@@ -1172,7 +1172,7 @@ index a6048f480..5303d05c1 100644
  
  static const struct of_device_id a733_r_pinctrl_match[] = {
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-index aeaf5534c..4f5f2afae 100644
+index aeaf5534cf80c..4f5f2afae0981 100644
 --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
 +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
 @@ -25,6 +25,7 @@
@@ -1210,7 +1210,7 @@ index aeaf5534c..4f5f2afae 100644
  	 * Now iterate over all groups and add the respective function name
  	 * and mux values to each pin listed within.
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-index bf4ec4665..181d02959 100644
+index bf4ec4665e2b2..181d02959319b 100644
 --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
 +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
 @@ -10,6 +10,7 @@
@@ -1307,7 +1307,7 @@ index bf4ec4665..181d02959 100644
  	return 0;
  
 diff --git a/drivers/pmdomain/sunxi/sun55i-pck600.c b/drivers/pmdomain/sunxi/sun55i-pck600.c
-index 81c3b18a3..6de6eeac7 100644
+index 81c3b18a38a4f..6de6eeac7fa44 100644
 --- a/drivers/pmdomain/sunxi/sun55i-pck600.c
 +++ b/drivers/pmdomain/sunxi/sun55i-pck600.c
 @@ -13,6 +13,7 @@
@@ -1346,7 +1346,7 @@ index 81c3b18a3..6de6eeac7 100644
  err_remove_pds:
 diff --git a/include/linux/a733-snap.h b/include/linux/a733-snap.h
 new file mode 100644
-index 000000000..17e0103c4
+index 0000000000000..17e0103c48ed6
 --- /dev/null
 +++ b/include/linux/a733-snap.h
 @@ -0,0 +1,66 @@
@@ -1417,7 +1417,7 @@ index 000000000..17e0103c4
 +
 +#endif
 diff --git a/init/do_mounts.c b/init/do_mounts.c
-index b088021b1..c3d753419 100644
+index b088021b1546d..c3d753419f6ed 100644
 --- a/init/do_mounts.c
 +++ b/init/do_mounts.c
 @@ -6,6 +6,7 @@
@@ -1477,7 +1477,7 @@ index b088021b1..c3d753419 100644
  
  	if (init_pivot_root(".", ".")) {
 diff --git a/init/main.c b/init/main.c
-index 27ce0db7f..93090d2b1 100644
+index 27ce0db7fae0f..93090d2b14877 100644
 --- a/init/main.c
 +++ b/init/main.c
 @@ -12,6 +12,7 @@

@@ -1,7 +1,7 @@
 From 620445d940aa0e94e3367733c92a8ad6190ab3bf Mon Sep 17 00:00:00 2001
 From: TumRedSun <TumRedSun@users.noreply.github.com>
 Date: Tue, 17 Nov 2026 12:17:08 +0000
-Subject: [PATCH 21/51] dts/a733-opi4pro: add sunxi-wlan and btlpm helper nodes
+Subject: [PATCH 21/59] dts/a733-opi4pro: add sunxi-wlan and btlpm helper nodes
 
 - sunxi-wlan: wlan_power (bldo5+cldo1), regon PM1, hostwake PM0, bus 1
   (mmc1); consumed by the out-of-tree sunxi-wlan helper module for the
@@ -13,7 +13,7 @@ Subject: [PATCH 21/51] dts/a733-opi4pro: add sunxi-wlan and btlpm helper nodes
  2 files changed, 176 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index d7131f974..15ab381c0 100644
+index d7131f974e525..15ab381c07ff8 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 @@ -25,6 +25,24 @@ aliases {
@@ -80,7 +80,7 @@ index d7131f974..15ab381c0 100644
 +	status = "okay";
 +};
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 76da77b04..f24d81d50 100644
+index 76da77b048392..f24d81d50457a 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -514,6 +514,130 @@ pcie_intc: legacy-interrupt-controller {

@@ -1,7 +1,7 @@
 From fb322717080443407571d986fcc45d08d0a8f081 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Tue, 20 Oct 2026 15:20:43 +0000
-Subject: [PATCH 01/51] clk: sunxi-ng: Add support for Allwinner A733 clock
+Subject: [PATCH 01/59] clk: sunxi-ng: Add support for Allwinner A733 clock
  control unit
 
 Add DT-binding headers, drivers and enable infrastructure for the
@@ -46,7 +46,7 @@ existing CCU_FEATURE_DUAL_DIV machinery.
  create mode 100644 include/dt-bindings/reset/sun60i-a733-r-ccu.h
 
 diff --git a/drivers/clk/sunxi-ng/Kconfig b/drivers/clk/sunxi-ng/Kconfig
-index 6af2d020e..61e870b13 100644
+index 6af2d020e03e9..61e870b132e9a 100644
 --- a/drivers/clk/sunxi-ng/Kconfig
 +++ b/drivers/clk/sunxi-ng/Kconfig
 @@ -67,6 +67,21 @@ config SUN55I_A523_R_CCU
@@ -72,7 +72,7 @@ index 6af2d020e..61e870b13 100644
  	tristate "Support for the Allwinner A10/A20 CCU"
  	default ARCH_SUNXI
 diff --git a/drivers/clk/sunxi-ng/Makefile b/drivers/clk/sunxi-ng/Makefile
-index a1c4087d7..f0298488f 100644
+index a1c4087d72417..f0298488fb879 100644
 --- a/drivers/clk/sunxi-ng/Makefile
 +++ b/drivers/clk/sunxi-ng/Makefile
 @@ -36,6 +36,9 @@ obj-$(CONFIG_SUN50I_H616_CCU)	+= sun50i-h616-ccu.o
@@ -97,7 +97,7 @@ index a1c4087d7..f0298488f 100644
  sun6i-a31-ccu-y			+= ccu-sun6i-a31.o
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
 new file mode 100644
-index 000000000..a29c155cd
+index 0000000000000..a29c155cd2ff4
 --- /dev/null
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
 @@ -0,0 +1,293 @@
@@ -396,7 +396,7 @@ index 000000000..a29c155cd
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c
 new file mode 100644
-index 000000000..345dda6ff
+index 0000000000000..345dda6ff8f25
 --- /dev/null
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c
 @@ -0,0 +1,323 @@
@@ -725,7 +725,7 @@ index 000000000..345dda6ff
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 new file mode 100644
-index 000000000..3e8f95461
+index 0000000000000..3e8f954614a74
 --- /dev/null
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 @@ -0,0 +1,2869 @@
@@ -3599,7 +3599,7 @@ index 000000000..3e8f95461
 +MODULE_DESCRIPTION("Support for the Allwinner A733 CCU");
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/clk/sunxi-ng/ccu_common.h b/drivers/clk/sunxi-ng/ccu_common.h
-index d9dc24ad5..2f2df0e47 100644
+index d9dc24ad55039..2f2df0e47748e 100644
 --- a/drivers/clk/sunxi-ng/ccu_common.h
 +++ b/drivers/clk/sunxi-ng/ccu_common.h
 @@ -25,17 +25,20 @@
@@ -3643,7 +3643,7 @@ index d9dc24ad5..2f2df0e47 100644
  	struct ccu_common		**ccu_clks;
  	unsigned long			num_ccu_clks;
 diff --git a/drivers/clk/sunxi-ng/ccu_div.h b/drivers/clk/sunxi-ng/ccu_div.h
-index 6d3541a3b..bb162b365 100644
+index 6d3541a3b5191..bb162b365721a 100644
 --- a/drivers/clk/sunxi-ng/ccu_div.h
 +++ b/drivers/clk/sunxi-ng/ccu_div.h
 @@ -172,6 +172,31 @@ struct ccu_div {
@@ -3679,7 +3679,7 @@ index 6d3541a3b..bb162b365 100644
  					  _reg, _mshift, _mwidth,	\
  					  _muxshift, _muxwidth,		\
 diff --git a/drivers/clk/sunxi-ng/ccu_gate.c b/drivers/clk/sunxi-ng/ccu_gate.c
-index 30673fe4e..ec2d0a744 100644
+index 30673fe4e3c2c..ec2d0a74475da 100644
 --- a/drivers/clk/sunxi-ng/ccu_gate.c
 +++ b/drivers/clk/sunxi-ng/ccu_gate.c
 @@ -22,6 +22,8 @@ void ccu_gate_helper_disable(struct ccu_common *common, u32 gate)
@@ -3701,7 +3701,7 @@ index 30673fe4e..ec2d0a744 100644
  
  	spin_unlock_irqrestore(common->lock, flags);
 diff --git a/drivers/clk/sunxi-ng/ccu_gate.h b/drivers/clk/sunxi-ng/ccu_gate.h
-index dc05ce067..041fe6860 100644
+index dc05ce06737a6..041fe68603d63 100644
 --- a/drivers/clk/sunxi-ng/ccu_gate.h
 +++ b/drivers/clk/sunxi-ng/ccu_gate.h
 @@ -16,6 +16,27 @@ struct ccu_gate {
@@ -3733,7 +3733,7 @@ index dc05ce067..041fe6860 100644
  	struct ccu_gate _struct = {					\
  		.enable	= _gate,					\
 diff --git a/drivers/clk/sunxi-ng/ccu_mult.h b/drivers/clk/sunxi-ng/ccu_mult.h
-index 6b30b0c10..4cbac1f8a 100644
+index 6b30b0c10807e..4cbac1f8a820d 100644
 --- a/drivers/clk/sunxi-ng/ccu_mult.h
 +++ b/drivers/clk/sunxi-ng/ccu_mult.h
 @@ -26,6 +26,9 @@ struct ccu_mult_internal {
@@ -3747,7 +3747,7 @@ index 6b30b0c10..4cbac1f8a 100644
  	_SUNXI_CCU_MULT_OFFSET_MIN_MAX(_shift, _width, _offset, 1, 0)
  
 diff --git a/drivers/clk/sunxi-ng/ccu_mux.c b/drivers/clk/sunxi-ng/ccu_mux.c
-index 4503c9780..9b6918218 100644
+index 4503c9780c39f..9b6918218d468 100644
 --- a/drivers/clk/sunxi-ng/ccu_mux.c
 +++ b/drivers/clk/sunxi-ng/ccu_mux.c
 @@ -12,8 +12,6 @@
@@ -3770,7 +3770,7 @@ index 4503c9780..9b6918218 100644
  
 diff --git a/include/dt-bindings/clock/sun60i-a733-ccu.h b/include/dt-bindings/clock/sun60i-a733-ccu.h
 new file mode 100644
-index 000000000..510c06148
+index 0000000000000..510c061485a82
 --- /dev/null
 +++ b/include/dt-bindings/clock/sun60i-a733-ccu.h
 @@ -0,0 +1,336 @@
@@ -4112,7 +4112,7 @@ index 000000000..510c06148
 +#endif /* _DT_BINDINGS_CLK_SUN60I_A733_H_ */
 diff --git a/include/dt-bindings/clock/sun60i-a733-cpupll-ccu.h b/include/dt-bindings/clock/sun60i-a733-cpupll-ccu.h
 new file mode 100644
-index 000000000..7d7ed9511
+index 0000000000000..7d7ed9511bc2c
 --- /dev/null
 +++ b/include/dt-bindings/clock/sun60i-a733-cpupll-ccu.h
 @@ -0,0 +1,21 @@
@@ -4139,7 +4139,7 @@ index 000000000..7d7ed9511
 +#endif /* _DT_BINDINGS_CLK_SUN60I_A733_CPUPLL_H_ */
 diff --git a/include/dt-bindings/clock/sun60i-a733-r-ccu.h b/include/dt-bindings/clock/sun60i-a733-r-ccu.h
 new file mode 100644
-index 000000000..3fe05ba93
+index 0000000000000..3fe05ba93e25b
 --- /dev/null
 +++ b/include/dt-bindings/clock/sun60i-a733-r-ccu.h
 @@ -0,0 +1,48 @@
@@ -4193,7 +4193,7 @@ index 000000000..3fe05ba93
 +#endif /* _DT_BINDINGS_CLK_SUN60I_A733_R_CCU_H_ */
 diff --git a/include/dt-bindings/clock/sun60i-a733-rtc-ccu.h b/include/dt-bindings/clock/sun60i-a733-rtc-ccu.h
 new file mode 100644
-index 000000000..d4c1a7346
+index 0000000000000..d4c1a73462dfc
 --- /dev/null
 +++ b/include/dt-bindings/clock/sun60i-a733-rtc-ccu.h
 @@ -0,0 +1,26 @@
@@ -4225,7 +4225,7 @@ index 000000000..d4c1a7346
 +#endif /* _DT_BINDINGS_CLK_SUN60I_A733_RTC_H_ */
 diff --git a/include/dt-bindings/reset/sun60i-a733-ccu.h b/include/dt-bindings/reset/sun60i-a733-ccu.h
 new file mode 100644
-index 000000000..75a4ff8f5
+index 0000000000000..75a4ff8f5f8c2
 --- /dev/null
 +++ b/include/dt-bindings/reset/sun60i-a733-ccu.h
 @@ -0,0 +1,131 @@
@@ -4362,7 +4362,7 @@ index 000000000..75a4ff8f5
 +#endif /* _DT_BINDINGS_RESET_SUN60I_A733_H_ */
 diff --git a/include/dt-bindings/reset/sun60i-a733-r-ccu.h b/include/dt-bindings/reset/sun60i-a733-r-ccu.h
 new file mode 100644
-index 000000000..396ba7fff
+index 0000000000000..396ba7fffac7e
 --- /dev/null
 +++ b/include/dt-bindings/reset/sun60i-a733-r-ccu.h
 @@ -0,0 +1,25 @@

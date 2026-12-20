@@ -1,7 +1,7 @@
 From e8e97fb00e7c8ecdc6e81d1b43995ee76ca18751 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 17:15:18 +0000
-Subject: [PATCH 42/51] arm64: dts: allwinner: orangepi-4-pro: add Wi-Fi,
+Subject: [PATCH 42/59] arm64: dts: allwinner: orangepi-4-pro: add Wi-Fi,
  Bluetooth and SoC ID
 
 Describe the AIC8800D80: SDIO on mmc1 with WL_REG_ON as the supply
@@ -16,7 +16,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 88 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
-index a652d0cb8..b9340961a 100644
+index a652d0cb8da6f..b9340961a390a 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 @@ -20,6 +20,32 @@

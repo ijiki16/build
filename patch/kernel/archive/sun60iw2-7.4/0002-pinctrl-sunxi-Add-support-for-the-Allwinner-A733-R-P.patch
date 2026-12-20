@@ -1,7 +1,7 @@
 From 47aa9c1ec77498b66e49a2b957f338b74a0f97b1 Mon Sep 17 00:00:00 2001
 From: rebase <rebase@localhost>
 Date: Tue, 17 Nov 2026 15:29:22 +0000
-Subject: [PATCH 02/51] pinctrl: sunxi: Add support for the Allwinner A733
+Subject: [PATCH 02/59] pinctrl: sunxi: Add support for the Allwinner A733
  R-PIO
 
 The A733 uses a bank layout with 0x80 byte bank stride starting at
@@ -28,7 +28,7 @@ The R-PIO (PL/PM banks) uses the existing D1 register layout.
  create mode 100644 drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c
 
 diff --git a/drivers/pinctrl/sunxi/Kconfig b/drivers/pinctrl/sunxi/Kconfig
-index 831bb1dc9..42a13b74c 100644
+index 831bb1dc93738..42a13b74c7386 100644
 --- a/drivers/pinctrl/sunxi/Kconfig
 +++ b/drivers/pinctrl/sunxi/Kconfig
 @@ -146,4 +146,9 @@ config PINCTRL_SUN60I_A733
@@ -42,7 +42,7 @@ index 831bb1dc9..42a13b74c 100644
 +
  endif
 diff --git a/drivers/pinctrl/sunxi/Makefile b/drivers/pinctrl/sunxi/Makefile
-index 3658c9d06..3658825b8 100644
+index 3658c9d06b498..3658825b8136a 100644
 --- a/drivers/pinctrl/sunxi/Makefile
 +++ b/drivers/pinctrl/sunxi/Makefile
 @@ -30,5 +30,6 @@ obj-$(CONFIG_PINCTRL_SUN50I_H616_R)	+= pinctrl-sun50i-h616-r.o
@@ -54,7 +54,7 @@ index 3658c9d06..3658825b8 100644
  obj-$(CONFIG_PINCTRL_SUN9I_A80_R)	+= pinctrl-sun9i-a80-r.o
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c
 new file mode 100644
-index 000000000..a6048f480
+index 0000000000000..a6048f4807e4e
 --- /dev/null
 +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733-r.c
 @@ -0,0 +1,52 @@

@@ -1,7 +1,7 @@
 From 9e827fd58075d5311ee1c95eb5de3766e956fd58 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 03:58:06 +0000
-Subject: [PATCH 43/51] arm64: dts: allwinner: a733: fix the RTC interrupt
+Subject: [PATCH 43/59] arm64: dts: allwinner: a733: fix the RTC interrupt
 
 The RTC used GIC SPI 157, which belongs to the first EHCI controller, so
 that controller failed to request its interrupt. The vendor device tree
@@ -13,7 +13,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index a05755629..625ed6891 100644
+index a05755629cee6..625ed6891afbd 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -277,7 +277,7 @@ ths_calibration: thermal-sensor-calibration@44 {

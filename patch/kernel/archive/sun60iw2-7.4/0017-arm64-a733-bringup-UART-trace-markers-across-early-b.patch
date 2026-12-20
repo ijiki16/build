@@ -1,7 +1,7 @@
 From 4bf2d8dc8f819c1c876884a9abac88e2a214b22c Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Thu, 22 Oct 2026 13:12:58 +0000
-Subject: [PATCH 17/51] arm64/a733 bringup: UART trace markers across early
+Subject: [PATCH 17/59] arm64/a733 bringup: UART trace markers across early
  boot
 
 Add temporary debug tracing for the A733 bring-up:
@@ -25,7 +25,7 @@ Add temporary debug tracing for the A733 bring-up:
  5 files changed, 98 insertions(+), 5 deletions(-)
 
 diff --git a/arch/arm64/kernel/head.S b/arch/arm64/kernel/head.S
-index 88ab6ab7a..f531f383b 100644
+index 88ab6ab7a600d..f531f383b6dcf 100644
 --- a/arch/arm64/kernel/head.S
 +++ b/arch/arm64/kernel/head.S
 @@ -90,6 +90,8 @@
@@ -75,7 +75,7 @@ index 88ab6ab7a..f531f383b 100644
  	mov	sp, x1
  	mov	x29, xzr
 diff --git a/arch/arm64/kernel/pi/map_kernel.c b/arch/arm64/kernel/pi/map_kernel.c
-index fb44cbdd2..ba539c110 100644
+index fb44cbdd2f292..ba539c1102da6 100644
 --- a/arch/arm64/kernel/pi/map_kernel.c
 +++ b/arch/arm64/kernel/pi/map_kernel.c
 @@ -20,6 +20,15 @@ extern const u8 __eh_frame_start[], __eh_frame_end[];
@@ -158,7 +158,7 @@ index fb44cbdd2..ba539c110 100644
 +	pi_putc('K'); pi_putc('5');
  }
 diff --git a/arch/arm64/kernel/pi/map_range.c b/arch/arm64/kernel/pi/map_range.c
-index 761b14893..f682a9c5f 100644
+index 761b14893f748..f682a9c5fe057 100644
 --- a/arch/arm64/kernel/pi/map_range.c
 +++ b/arch/arm64/kernel/pi/map_range.c
 @@ -88,9 +88,13 @@ void __init map_range(phys_addr_t *pte, u64 start, u64 end, phys_addr_t pa,
@@ -190,7 +190,7 @@ index 761b14893..f682a9c5f 100644
  	return ptep;
  }
 diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
-index e8d3f8f67..1f9ae3d6c 100644
+index e8d3f8f67db84..1f9ae3d6c6792 100644
 --- a/arch/arm64/kernel/setup.c
 +++ b/arch/arm64/kernel/setup.c
 @@ -279,8 +279,21 @@ u64 cpu_logical_map(unsigned int cpu)
@@ -287,7 +287,7 @@ index e8d3f8f67..1f9ae3d6c 100644
  static inline bool cpu_can_disable(unsigned int cpu)
  {
 diff --git a/init/main.c b/init/main.c
-index 8a5c818a6..27ce0db7f 100644
+index 8a5c818a62b2c..27ce0db7fae0f 100644
 --- a/init/main.c
 +++ b/init/main.c
 @@ -115,6 +115,7 @@

@@ -1,7 +1,7 @@
 From f2b3815f7e16ee10bbdbf95f3970176dedcd0764 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Tue, 17 Nov 2026 23:51:21 +0000
-Subject: [PATCH 34/51] clk: sunxi-ng: a733: feed PLL_REF from the board DCXO
+Subject: [PATCH 34/59] clk: sunxi-ng: a733: feed PLL_REF from the board DCXO
 
 PLL_REF runs from the main crystal (DCXO). On the A733 the DCXO can
 be 19.2, 24 or 26 MHz, and boot0 programs PLL_REF to output 24 MHz.
@@ -31,7 +31,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  3 files changed, 19 insertions(+), 2 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index 15ab381c0..7cea2c72e 100644
+index 15ab381c07ff8..7cea2c72e1eaa 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 @@ -87,6 +87,11 @@ reg_serdes1v8: regulator-serdes-1v8 {
@@ -47,7 +47,7 @@ index 15ab381c0..7cea2c72e 100644
  	status = "okay";
  };
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index c0469535e..788de87df 100644
+index c0469535eaf2d..788de87df1f6e 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -95,6 +95,14 @@ osc24M: clk-osc24M {
@@ -75,7 +75,7 @@ index c0469535e..788de87df 100644
  			clock-names = "bus", "hosc", "ahb";
  			#clock-cells = <1>;
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-index 0ebec76f3..2e3464d52 100644
+index 0ebec76f32122..2e3464d52dcf2 100644
 --- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 @@ -47,7 +47,11 @@ static struct ccu_nm pll_ref_clk = {

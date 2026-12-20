@@ -1,7 +1,7 @@
 From 0b5b702822a7045a1478a631a074c427666e8818 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Wed, 21 Oct 2026 05:32:35 +0000
-Subject: [PATCH 08/51] phy: sun60i-serdes: add Allwinner A733 combo PCIe PHY
+Subject: [PATCH 08/59] phy: sun60i-serdes: add Allwinner A733 combo PCIe PHY
  driver
 
 ---
@@ -12,7 +12,7 @@ Subject: [PATCH 08/51] phy: sun60i-serdes: add Allwinner A733 combo PCIe PHY
  create mode 100644 drivers/phy/allwinner/phy-sun60i-a733-serdes.c
 
 diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfig
-index fb584518b..6deea283c 100644
+index fb584518b2d0f..6deea283c7156 100644
 --- a/drivers/phy/allwinner/Kconfig
 +++ b/drivers/phy/allwinner/Kconfig
 @@ -57,3 +57,15 @@ config PHY_SUN50I_USB3
@@ -32,7 +32,7 @@ index fb584518b..6deea283c 100644
 +	  serdes/combophy subsystem of the Allwinner A733 SoC.
 +	  If unsure, say Y or M.
 diff --git a/drivers/phy/allwinner/Makefile b/drivers/phy/allwinner/Makefile
-index bd74901a1..f044b2b6e 100644
+index bd74901a12551..f044b2b6e0fa9 100644
 --- a/drivers/phy/allwinner/Makefile
 +++ b/drivers/phy/allwinner/Makefile
 @@ -3,3 +3,4 @@ obj-$(CONFIG_PHY_SUN4I_USB)		+= phy-sun4i-usb.o
@@ -42,7 +42,7 @@ index bd74901a1..f044b2b6e 100644
 +obj-$(CONFIG_PHY_SUN60I_A733_SERDES)	+= phy-sun60i-a733-serdes.o
 diff --git a/drivers/phy/allwinner/phy-sun60i-a733-serdes.c b/drivers/phy/allwinner/phy-sun60i-a733-serdes.c
 new file mode 100644
-index 000000000..d942e689b
+index 0000000000000..d942e689b4fec
 --- /dev/null
 +++ b/drivers/phy/allwinner/phy-sun60i-a733-serdes.c
 @@ -0,0 +1,425 @@

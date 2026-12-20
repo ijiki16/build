@@ -1,7 +1,7 @@
 From cde97ecda32b4782f3bb4d1dc08c836be03eb03f Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Tue, 17 Nov 2026 22:14:59 +0000
-Subject: [PATCH 26/51] clk: a733 bringup: print clock gate traces with
+Subject: [PATCH 26/59] clk: a733 bringup: print clock gate traces with
  pr_debug
 
 The bringup trace hook clk_pcie_watch() printed every clock
@@ -22,7 +22,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 5eff0ca3c..0f06254c7 100644
+index 5eff0ca3c5971..0f06254c703f6 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
 @@ -1253,7 +1253,7 @@ int clk_pcie_watch(const char *cmd, const char *name);

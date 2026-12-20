@@ -1,7 +1,7 @@
 From 0f334f298667dcaf14a8fff36ddc2b6f362cec82 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Tue, 20 Oct 2026 19:31:28 +0000
-Subject: [PATCH 04/51] ARM: dts: sunxi: Add Allwinner A733 device tree
+Subject: [PATCH 04/59] ARM: dts: sunxi: Add Allwinner A733 device tree
 
 Add the sun60i-a733.dtsi describing the clock controllers (CCU,
 CPUPLL and the RTC's clock side), the PIO and R-PIO controllers,
@@ -31,7 +31,7 @@ and the new pinctrl/CCU bindings files.
 
 diff --git a/Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml b/Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
 new file mode 100644
-index 000000000..c2ff84a65
+index 0000000000000..c2ff84a650463
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
 @@ -0,0 +1,136 @@
@@ -172,7 +172,7 @@ index 000000000..c2ff84a65
 +
 +...
 diff --git a/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml b/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml
-index f67470b8a..52de91285 100644
+index f67470b8a2ed2..52de91285ebb1 100644
 --- a/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml
 +++ b/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml
 @@ -28,6 +28,7 @@ properties:
@@ -184,7 +184,7 @@ index f67470b8a..52de91285 100644
        - const: allwinner,sun50i-h5-sid
        - const: allwinner,sun50i-h6-sid
 diff --git a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
-index b35ac03d5..67c744fc3 100644
+index b35ac03d51727..67c744fc3303b 100644
 --- a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
 +++ b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
 @@ -33,6 +33,7 @@ properties:
@@ -204,7 +204,7 @@ index b35ac03d5..67c744fc3 100644
  then:
    properties:
 diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index d1f768dd6..d8e10033b 100644
+index d1f768dd6461d..d8e10033b0924 100644
 --- a/arch/arm64/boot/dts/allwinner/Makefile
 +++ b/arch/arm64/boot/dts/allwinner/Makefile
 @@ -68,3 +68,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
@@ -214,7 +214,7 @@ index d1f768dd6..d8e10033b 100644
 +dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-orangepi-4-pro.dtb
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 new file mode 100644
-index 000000000..91e32ad1a
+index 0000000000000..91e32ad1ac0c0
 --- /dev/null
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 @@ -0,0 +1,38 @@
@@ -258,7 +258,7 @@ index 000000000..91e32ad1a
 +};
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 new file mode 100644
-index 000000000..f09621b6c
+index 0000000000000..f09621b6cb719
 --- /dev/null
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -0,0 +1,351 @@
@@ -614,7 +614,7 @@ index 000000000..f09621b6c
 +	};
 +};
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-index 3e8f95461..41483ec02 100644
+index 3e8f954614a74..41483ec020ebb 100644
 --- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
 @@ -1853,7 +1853,7 @@ static CLK_FIXED_FACTOR(sys_12M_clk, "sys12M", "sys24M", 2, 1, 0);
@@ -627,7 +627,7 @@ index 3e8f95461..41483ec02 100644
  static SUNXI_CCU_MUX_WITH_GATE(fanout3_clk, "fanout3",
  		fanout_clk_parents, 0x1F3C,
 diff --git a/drivers/nvmem/sunxi_sid.c b/drivers/nvmem/sunxi_sid.c
-index 51fb10285..75f62deb5 100644
+index 51fb10285110b..75f62deb55fcd 100644
 --- a/drivers/nvmem/sunxi_sid.c
 +++ b/drivers/nvmem/sunxi_sid.c
 @@ -211,6 +211,8 @@ static const struct of_device_id sunxi_sid_of_match[] = {
@@ -640,7 +640,7 @@ index 51fb10285..75f62deb5 100644
  	{ .compatible = "allwinner,sun50i-h5-sid", .data = &sun50i_a64_cfg },
  	{ .compatible = "allwinner,sun50i-h6-sid", .data = &sun50i_h6_cfg },
 diff --git a/drivers/rtc/rtc-sun6i.c b/drivers/rtc/rtc-sun6i.c
-index 121a7f771..203dcb5d4 100644
+index 121a7f77153de..203dcb5d4267c 100644
 --- a/drivers/rtc/rtc-sun6i.c
 +++ b/drivers/rtc/rtc-sun6i.c
 @@ -881,6 +881,10 @@ static const struct of_device_id sun6i_rtc_dt_ids[] = {
@@ -655,7 +655,7 @@ index 121a7f771..203dcb5d4 100644
  };
  MODULE_DEVICE_TABLE(of, sun6i_rtc_dt_ids);
 diff --git a/drivers/thermal/sun8i_thermal.c b/drivers/thermal/sun8i_thermal.c
-index 45a7a0687..684fd642a 100644
+index 45a7a0687df55..684fd642a289a 100644
 --- a/drivers/thermal/sun8i_thermal.c
 +++ b/drivers/thermal/sun8i_thermal.c
 @@ -649,8 +649,8 @@ static int sun8i_ths_probe(struct platform_device *pdev)
@@ -688,7 +688,7 @@ index 45a7a0687..684fd642a 100644
  	.has_bus_clk_reset = true,
  	.has_mod_clk = true,
 diff --git a/drivers/watchdog/sunxi_wdt.c b/drivers/watchdog/sunxi_wdt.c
-index a6500ebf2..ed83e068f 100644
+index a6500ebf24bad..ed83e068f3ee3 100644
 --- a/drivers/watchdog/sunxi_wdt.c
 +++ b/drivers/watchdog/sunxi_wdt.c
 @@ -284,6 +284,7 @@ static const struct of_device_id sunxi_wdt_dt_ids[] = {
@@ -701,7 +701,7 @@ index a6500ebf2..ed83e068f 100644
  MODULE_DEVICE_TABLE(of, sunxi_wdt_dt_ids);
 diff --git a/include/dt-bindings/clock/sun60i-a733-rtc-ccu.h b/include/dt-bindings/clock/sun60i-a733-rtc-ccu.h
 deleted file mode 100644
-index d4c1a7346..000000000
+index d4c1a73462dfc..0000000000000
 --- a/include/dt-bindings/clock/sun60i-a733-rtc-ccu.h
 +++ /dev/null
 @@ -1,26 +0,0 @@

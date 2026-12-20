@@ -1,7 +1,7 @@
 From 12df4f3f300c0dd2470bce5bf8e937d4cad92f09 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 03:58:06 +0000
-Subject: [PATCH 46/51] arm64: dts: allwinner: orangepi-4-pro: add USB, SPI
+Subject: [PATCH 46/59] arm64: dts: allwinner: orangepi-4-pro: add USB, SPI
  flash and ADC
 
 Add the two EHCI/OHCI pairs and the DWC3 controller (USB 2.0 speed, the
@@ -17,7 +17,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 177 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
-index b9340961a..6f7b14ca6 100644
+index b9340961a390a..6f7b14ca63721 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 @@ -35,6 +35,25 @@ rfkill-bt {

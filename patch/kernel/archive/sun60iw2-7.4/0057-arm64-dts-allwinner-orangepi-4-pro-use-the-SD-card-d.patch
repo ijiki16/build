@@ -1,7 +1,7 @@
 From 32f90863f1350f1de17bc2e7680dbd56c4b04826 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Sun, 20 Dec 2026 14:14:15 +0000
-Subject: [PATCH 57/57] arm64: dts: allwinner: orangepi-4-pro: use the SD
+Subject: [PATCH 57/59] arm64: dts: allwinner: orangepi-4-pro: use the SD
  card-detect line
 
 Card detect was polled (broken-cd) because using PF6 as cd-gpios hung
@@ -39,6 +39,3 @@ index 097080a0e75e9..685cb999a4ff6 100644
  	vmmc-supply = <&reg_swout2>;
  	bus-width = <4>;
  	max-frequency = <50000000>;
--- 
-2.53.0
-

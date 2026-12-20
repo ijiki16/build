@@ -1,0 +1,256 @@
+From ea14cb9820b4347d9f7206aa18fca1202fbb4e41 Mon Sep 17 00:00:00 2001
+From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
+Date: Sun, 20 Dec 2026 14:40:28 +0000
+Subject: [PATCH 58/59] clk: sunxi-ng: a733-cpupll: fix the CPU clock parents
+ and input
+
+The CPU clocks were reported as 1776 MHz while the cores run at about
+1012 MHz (measured with a chain of dependent adds). Two mistakes:
+
+- The mux has six inputs: three slow clocks, the cluster's own PLL, the
+  peripheral PLL and pll-cpu-back. The driver listed only four, so the
+  value 3 it selects was taken for pll-cpu-back.
+- The PLLs run from the main crystal (DCXO), which is 26 MHz on the
+  Orange Pi 4 Pro, not from the fixed 24 MHz clock. Take the input from
+  "hosc" instead of a clock name, and derive the limits of the N factor
+  from its rate.
+
+Also describe the P divider between each cluster PLL and its mux, bits
+17:16 of the mux register.
+
+The register values the driver writes do not change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c | 125 ++++++++++++++++--
+ 1 file changed, 116 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
+index 4304242623da2..9ba839b263277 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
++++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
+@@ -6,6 +6,7 @@
+  * Ported from the Allwinner sun60iw2 BSP CPU PLL driver.
+  */
+ 
++#include <linux/clk.h>
+ #include <linux/clk-provider.h>
+ #include <linux/io.h>
+ #include <linux/iopoll.h>
+@@ -47,7 +48,18 @@
+ #define SUN60I_A733_CPU_B_REG		0x201c
+ #define SUN60I_A733_CPU_DSU_REG		0x301c
+ 
+-/* The P factor of the CPU PLLs lives in the CPU mux registers. */
++/*
++ * The PLLs run from the main crystal (DCXO): 19.2, 24 or 26 MHz. The limits of
++ * the N factor below are for 24 MHz; probe adapts them to the real crystal.
++ */
++static const struct clk_parent_data pll_cpu_parents[] = {
++	{ .fw_name = "hosc" },
++};
++
++#define PLL_CPU_BACK_MIN_RATE	1260000000UL
++#define PLL_CPU_BACK_MAX_RATE	2520000000UL
++#define PLL_CPU_MIN_RATE	 672000000UL
++#define PLL_CPU_MAX_RATE	2256000000UL
+ 
+ static struct ccu_mult pll_cpu_back_clk = {
+ 	.enable		= BIT(31),
+@@ -55,7 +67,8 @@ static struct ccu_mult pll_cpu_back_clk = {
+ 	.mult		= _SUNXI_CCU_MULT_OFFSET_MIN_MAX(8, 8, 0, 53, 105),
+ 	.common		= {
+ 		.reg		= 0x0000,
+-		.hw.init	= CLK_HW_INIT("pll-cpu-back", "osc24M",
++		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-cpu-back",
++					pll_cpu_parents,
+ 					&ccu_mult_ops,
+ 					CLK_GET_RATE_NOCACHE |
+ 					CLK_IS_CRITICAL |
+@@ -69,7 +82,8 @@ static struct ccu_mult pll_cpu_l_clk = {
+ 	.mult		= _SUNXI_CCU_MULT_OFFSET_MIN_MAX(8, 8, 0, 28, 94),
+ 	.common		= {
+ 		.reg		= 0x1000,
+-		.hw.init	= CLK_HW_INIT("pll-cpu-l", "osc24M",
++		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-cpu-l",
++					pll_cpu_parents,
+ 					&ccu_mult_ops,
+ 					CLK_GET_RATE_NOCACHE |
+ 					CLK_IS_CRITICAL |
+@@ -83,7 +97,8 @@ static struct ccu_mult pll_cpu_b_clk = {
+ 	.mult		= _SUNXI_CCU_MULT_OFFSET_MIN_MAX(8, 8, 0, 28, 94),
+ 	.common		= {
+ 		.reg		= 0x2000,
+-		.hw.init	= CLK_HW_INIT("pll-cpu-b", "osc24M",
++		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-cpu-b",
++					pll_cpu_parents,
+ 					&ccu_mult_ops,
+ 					CLK_GET_RATE_NOCACHE |
+ 					CLK_IS_CRITICAL |
+@@ -97,7 +112,8 @@ static struct ccu_mult pll_cpu_dsu_clk = {
+ 	.mult		= _SUNXI_CCU_MULT_OFFSET_MIN_MAX(8, 8, 0, 28, 94),
+ 	.common		= {
+ 		.reg		= 0x3000,
+-		.hw.init	= CLK_HW_INIT("pll-cpu-dsu", "osc24M",
++		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-cpu-dsu",
++					pll_cpu_parents,
+ 					&ccu_mult_ops,
+ 					CLK_GET_RATE_NOCACHE |
+ 					CLK_IS_CRITICAL |
+@@ -105,23 +121,73 @@ static struct ccu_mult pll_cpu_dsu_clk = {
+ 	},
+ };
+ 
++/* The P factor of the CPU PLLs lives in the CPU mux registers. */
++static struct ccu_div pll_cpu_l_p_clk = {
++	.div		= _SUNXI_CCU_DIV_MAX_FLAGS(16, 2, 4,
++						   CLK_DIVIDER_POWER_OF_TWO),
++	.common		= {
++		.reg		= 0x101c,
++		.hw.init	= CLK_HW_INIT_HW("pll-cpu-l-p",
++					&pll_cpu_l_clk.common.hw,
++					&ccu_div_ops,
++					CLK_GET_RATE_NOCACHE |
++					CLK_SET_RATE_PARENT),
++	},
++};
++
++static struct ccu_div pll_cpu_b_p_clk = {
++	.div		= _SUNXI_CCU_DIV_MAX_FLAGS(16, 2, 4,
++						   CLK_DIVIDER_POWER_OF_TWO),
++	.common		= {
++		.reg		= 0x201c,
++		.hw.init	= CLK_HW_INIT_HW("pll-cpu-b-p",
++					&pll_cpu_b_clk.common.hw,
++					&ccu_div_ops,
++					CLK_GET_RATE_NOCACHE |
++					CLK_SET_RATE_PARENT),
++	},
++};
++
++static struct ccu_div pll_cpu_dsu_p_clk = {
++	.div		= _SUNXI_CCU_DIV_MAX_FLAGS(16, 2, 4,
++						   CLK_DIVIDER_POWER_OF_TWO),
++	.common		= {
++		.reg		= 0x301c,
++		.hw.init	= CLK_HW_INIT_HW("pll-cpu-dsu-p",
++					&pll_cpu_dsu_clk.common.hw,
++					&ccu_div_ops,
++					CLK_GET_RATE_NOCACHE |
++					CLK_SET_RATE_PARENT),
++	},
++};
++
++/*
++ * Mux values 0 to 2 select a slow clock. The vendor kernel describes all three
++ * as the crystal; nothing here selects them.
++ */
+ static const struct clk_parent_data cpu_l_parents[] = {
+ 	{ .fw_name = "hosc" },
+-	{ .hw = &pll_cpu_l_clk.common.hw },
++	{ .fw_name = "hosc" },
++	{ .fw_name = "hosc" },
++	{ .hw = &pll_cpu_l_p_clk.common.hw },
+ 	{ .name = "pll-peri0-2x" },
+ 	{ .hw = &pll_cpu_back_clk.common.hw },
+ };
+ 
+ static const struct clk_parent_data cpu_b_parents[] = {
+ 	{ .fw_name = "hosc" },
+-	{ .hw = &pll_cpu_b_clk.common.hw },
++	{ .fw_name = "hosc" },
++	{ .fw_name = "hosc" },
++	{ .hw = &pll_cpu_b_p_clk.common.hw },
+ 	{ .name = "pll-peri0-2x" },
+ 	{ .hw = &pll_cpu_back_clk.common.hw },
+ };
+ 
+ static const struct clk_parent_data cpu_dsu_parents[] = {
+ 	{ .fw_name = "hosc" },
+-	{ .hw = &pll_cpu_dsu_clk.common.hw },
++	{ .fw_name = "hosc" },
++	{ .fw_name = "hosc" },
++	{ .hw = &pll_cpu_dsu_p_clk.common.hw },
+ 	{ .name = "pll-peri0-2x" },
+ 	{ .hw = &pll_cpu_back_clk.common.hw },
+ };
+@@ -138,11 +204,20 @@ static struct ccu_common *sun60i_a733_cpupll_ccu_clks[] = {
+ 	&pll_cpu_l_clk.common,
+ 	&pll_cpu_b_clk.common,
+ 	&pll_cpu_dsu_clk.common,
++	&pll_cpu_l_p_clk.common,
++	&pll_cpu_b_p_clk.common,
++	&pll_cpu_dsu_p_clk.common,
+ 	&cpu_l_clk.common,
+ 	&cpu_b_clk.common,
+ 	&cpu_dsu_clk.common,
+ };
+ 
++/* Clocks used only inside this driver, after the ones in the binding. */
++#define CLK_PLL_CPU_L_P		(CLK_CPUPLL_MAX_NO + 0)
++#define CLK_PLL_CPU_B_P		(CLK_CPUPLL_MAX_NO + 1)
++#define CLK_PLL_CPU_DSU_P	(CLK_CPUPLL_MAX_NO + 2)
++#define CLK_NUMBER		(CLK_CPUPLL_MAX_NO + 3)
++
+ static struct clk_hw_onecell_data sun60i_a733_cpupll_hw_clks = {
+ 	.hws	= {
+ 		[CLK_PLL_CPU_BACK]	= &pll_cpu_back_clk.common.hw,
+@@ -152,8 +227,11 @@ static struct clk_hw_onecell_data sun60i_a733_cpupll_hw_clks = {
+ 		[CLK_CPU_L]		= &cpu_l_clk.common.hw,
+ 		[CLK_CPU_B]		= &cpu_b_clk.common.hw,
+ 		[CLK_CPU_DSU]		= &cpu_dsu_clk.common.hw,
++		[CLK_PLL_CPU_L_P]	= &pll_cpu_l_p_clk.common.hw,
++		[CLK_PLL_CPU_B_P]	= &pll_cpu_b_p_clk.common.hw,
++		[CLK_PLL_CPU_DSU_P]	= &pll_cpu_dsu_p_clk.common.hw,
+ 	},
+-	.num = CLK_CPUPLL_MAX_NO,
++	.num = CLK_NUMBER,
+ };
+ 
+ static const struct sunxi_ccu_desc sun60i_a733_cpupll_desc = {
+@@ -213,9 +291,18 @@ static const u32 cpu_mux_regs[] = {
+ 	SUN60I_A733_CPU_DSU_REG,
+ };
+ 
++static void cpupll_set_limits(struct ccu_mult *pll, unsigned long parent_rate,
++			      unsigned long min_rate, unsigned long max_rate)
++{
++	pll->mult.min = DIV_ROUND_UP(min_rate, parent_rate);
++	pll->mult.max = max_rate / parent_rate;
++}
++
+ static int sun60i_a733_cpupll_probe(struct platform_device *pdev)
+ {
++	unsigned long hosc_rate;
+ 	void __iomem *reg;
++	struct clk *hosc;
+ 	u32 val;
+ 	int i, ret;
+ 
+@@ -223,6 +310,26 @@ static int sun60i_a733_cpupll_probe(struct platform_device *pdev)
+ 	if (IS_ERR(reg))
+ 		return PTR_ERR(reg);
+ 
++	hosc = devm_clk_get(&pdev->dev, "hosc");
++	if (IS_ERR(hosc))
++		return dev_err_probe(&pdev->dev, PTR_ERR(hosc),
++				     "failed to get the crystal clock\n");
++
++	hosc_rate = clk_get_rate(hosc);
++	if (hosc_rate < 19200000 || hosc_rate > 26000000)
++		return dev_err_probe(&pdev->dev, -EINVAL,
++				     "unexpected crystal rate %lu Hz\n",
++				     hosc_rate);
++
++	cpupll_set_limits(&pll_cpu_back_clk, hosc_rate,
++			  PLL_CPU_BACK_MIN_RATE, PLL_CPU_BACK_MAX_RATE);
++	cpupll_set_limits(&pll_cpu_l_clk, hosc_rate,
++			  PLL_CPU_MIN_RATE, PLL_CPU_MAX_RATE);
++	cpupll_set_limits(&pll_cpu_b_clk, hosc_rate,
++			  PLL_CPU_MIN_RATE, PLL_CPU_MAX_RATE);
++	cpupll_set_limits(&pll_cpu_dsu_clk, hosc_rate,
++			  PLL_CPU_MIN_RATE, PLL_CPU_MAX_RATE);
++
+ 	for (i = 0; i < ARRAY_SIZE(pll_regs); i++) {
+ 		/*
+ 		 * Set the delta-sigma modulation to a fixed triangular

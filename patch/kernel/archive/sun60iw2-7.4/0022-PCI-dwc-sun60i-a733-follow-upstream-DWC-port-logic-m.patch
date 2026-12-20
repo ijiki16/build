@@ -1,7 +1,7 @@
 From 3e1d9f24e14f12f78dd32b47fdff555390e049be Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Tue, 17 Nov 2026 15:49:47 +0000
-Subject: [PATCH 22/51] PCI: dwc: sun60i-a733: follow upstream DWC port-logic
+Subject: [PATCH 22/59] PCI: dwc: sun60i-a733: follow upstream DWC port-logic
  macro renames
 
 Mainline renamed the DesignWare port-logic register macros after
@@ -24,7 +24,7 @@ Kept separate from the driver patches so they still apply unchanged.
  1 file changed, 22 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/pci/controller/dwc/pcie-sun60i-a733.c b/drivers/pci/controller/dwc/pcie-sun60i-a733.c
-index 1c04a292d..22e9ea3cc 100644
+index 1c04a292d9cd1..22e9ea3cc6503 100644
 --- a/drivers/pci/controller/dwc/pcie-sun60i-a733.c
 +++ b/drivers/pci/controller/dwc/pcie-sun60i-a733.c
 @@ -238,13 +238,13 @@ static const struct dw_pcie_ops sun60i_a733_pcie_ops = {

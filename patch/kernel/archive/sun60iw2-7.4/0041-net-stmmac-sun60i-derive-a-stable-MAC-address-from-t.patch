@@ -1,7 +1,7 @@
 From 1a92c3dde484f9bb056cd28e46ddd8c0ce503e74 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 17:15:18 +0000
-Subject: [PATCH 41/51] net: stmmac: sun60i: derive a stable MAC address from
+Subject: [PATCH 41/59] net: stmmac: sun60i: derive a stable MAC address from
  the SoC ID
 
 Boards without MAC address storage get a random address, so their DHCP
@@ -14,7 +14,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 39 insertions(+)
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
-index 5bb7d0e5d..2877ae246 100644
+index 5bb7d0e5db43b..2877ae2460986 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun60i.c
 @@ -13,13 +13,18 @@

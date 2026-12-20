@@ -1,7 +1,7 @@
 From 4f96c6bde1939acc0754f7ab4b669a2a905c8abd Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 13:17:30 +0000
-Subject: [PATCH 36/51] arm64: dts: allwinner: a733: fix display node register
+Subject: [PATCH 36/59] arm64: dts: allwinner: a733: fix display node register
  cells
 
 The /soc bus uses one address cell and one size cell, but the DE,
@@ -24,7 +24,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 788de87df..164f158db 100644
+index 788de87df1f6e..164f158db46f8 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -543,7 +543,7 @@ sunxi_drm: drm-sunxi {

@@ -1,7 +1,7 @@
 From 5dcfa713b6f13f0a1d0322a09436b383e2f87e76 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 03:58:06 +0000
-Subject: [PATCH 44/51] clk: sunxi-ng: a733-cpupll: use osc24M as the PLL
+Subject: [PATCH 44/59] clk: sunxi-ng: a733-cpupll: use osc24M as the PLL
  parent
 
 The PLLs named "hosc" as their parent, but no clock has that name, so
@@ -14,7 +14,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
-index a29c155cd..430424262 100644
+index a29c155cd2ff4..4304242623da2 100644
 --- a/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
 +++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733-cpupll.c
 @@ -55,7 +55,7 @@ static struct ccu_mult pll_cpu_back_clk = {

@@ -1,7 +1,7 @@
 From 689d3dee4d64789e5b7fb057ab84ac6d1c0e54ee Mon Sep 17 00:00:00 2001
 From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 Date: Tue, 10 Nov 2026 10:01:57 -0300
-Subject: [PATCH 52/55] pinctrl: sunxi: a733: do not switch the mux to read IRQ
+Subject: [PATCH 52/59] pinctrl: sunxi: a733: do not switch the mux to read IRQ
  lines
 
 The A733 description sets irq_read_needs_mux. When a GPIO used as an
@@ -39,6 +39,3 @@ index ca82f08a3a65b..456d9170c2a27 100644
  	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
  };
  
--- 
-2.53.0
-

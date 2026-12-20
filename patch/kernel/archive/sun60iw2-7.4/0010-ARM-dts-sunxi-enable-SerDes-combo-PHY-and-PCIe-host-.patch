@@ -1,7 +1,7 @@
 From 7265f01b197bd61497c9fc830de0e4cd62643113 Mon Sep 17 00:00:00 2001
 From: tumredsun <tumredsun@localhost>
 Date: Wed, 21 Oct 2026 05:32:36 +0000
-Subject: [PATCH 10/51] ARM: dts: sunxi: enable SerDes combo PHY and PCIe host
+Subject: [PATCH 10/59] ARM: dts: sunxi: enable SerDes combo PHY and PCIe host
  on A733
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 10/51] ARM: dts: sunxi: enable SerDes combo PHY and PCIe host
  1 file changed, 65 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 24596f040..6fcb602c3 100644
+index 24596f0409475..6fcb602c349d8 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -332,6 +332,71 @@ mmc2: mmc@4022000 {

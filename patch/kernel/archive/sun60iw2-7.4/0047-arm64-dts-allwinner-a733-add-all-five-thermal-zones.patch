@@ -1,7 +1,7 @@
 From 587911b28fd5dd8c8d43d5c46710f5f4932284a9 Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 05:21:18 +0000
-Subject: [PATCH 47/51] arm64: dts: allwinner: a733: add all five thermal zones
+Subject: [PATCH 47/59] arm64: dts: allwinner: a733: add all five thermal zones
 
 Only the CPU zone was described, so four of the five THS sensors were
 unused. Add the big CPU, little CPU, GPU, NPU and DDR zones. The sensor
@@ -14,7 +14,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 63 insertions(+), 2 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 625ed6891..c4283b753 100644
+index 625ed6891afbd..c4283b75365bb 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 @@ -662,14 +662,74 @@ hdmi0_in_tcon3: endpoint {

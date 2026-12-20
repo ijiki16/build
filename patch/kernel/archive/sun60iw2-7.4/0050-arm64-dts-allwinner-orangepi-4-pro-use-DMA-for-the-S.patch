@@ -1,7 +1,7 @@
 From 64fb6eb274de2b39131098ad03312578ad26c7ac Mon Sep 17 00:00:00 2001
 From: Iuri Jikidze <37273763+ijiki16@users.noreply.github.com>
 Date: Thu, 19 Nov 2026 15:57:08 +0000
-Subject: [PATCH 50/51] arm64: dts: allwinner: orangepi-4-pro: use DMA for the
+Subject: [PATCH 50/59] arm64: dts: allwinner: orangepi-4-pro: use DMA for the
  SPI flash
 
 Without DMA the SPI controller dropped bytes on reads, even at 20 MHz.
@@ -14,7 +14,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
-index 6f7b14ca6..978ed331a 100644
+index 6f7b14ca63721..978ed331aa52c 100644
 --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro-sd.dts
 @@ -208,6 +208,8 @@ spi0: spi@2540000 {

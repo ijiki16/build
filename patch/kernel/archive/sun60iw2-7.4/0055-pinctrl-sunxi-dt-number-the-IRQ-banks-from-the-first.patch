@@ -1,7 +1,7 @@
 From f5967e57a1ba6129e5ab600ff258a8bc4421c1b7 Mon Sep 17 00:00:00 2001
 From: Pablo Mazzini <pmazzini@gmail.com>
 Date: Thu, 10 Dec 2026 18:26:17 +0000
-Subject: [PATCH 55/57] pinctrl: sunxi: dt: number the IRQ banks from the first
+Subject: [PATCH 55/59] pinctrl: sunxi: dt: number the IRQ banks from the first
  one that has IRQs
 
 prepare_function_table() starts counting the IRQ banks at bank 0, so
@@ -105,6 +105,3 @@ index 7c2f29e75519a..09ebf67767c01 100644
  }
  
  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
--- 
-2.53.0
-
