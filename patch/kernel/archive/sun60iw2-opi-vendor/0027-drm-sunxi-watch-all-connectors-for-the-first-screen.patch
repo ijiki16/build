@@ -1,0 +1,206 @@
+From: ijiki16 <ijiki16@freeuni.edu.ge>
+Date: Tue, 22 Dec 2026 12:45:00 +0000
+Subject: drm: sunxi: watch all connectors for the first screen
+
+When no screen is connected at boot, the driver waits for one on the
+first connector only. On a board with HDMI and USB-C DisplayPort, the
+text console never appears on the USB-C screen.
+
+Check all connectors, and use the first one that has a screen.
+---
+--- a/bsp/drivers/drm/sunxi_drm_drv.c
++++ b/bsp/drivers/drm/sunxi_drm_drv.c
+@@ -783,88 +783,87 @@ static int get_boot_display_info(struct
+ 	return 0;
+ }
+ 
+-static void sunxi_drm_mode_monitor_work_handler(struct work_struct *work)
++/* Use the first connector that has a screen. */
++static bool sunxi_drm_mode_monitor_check(struct sunxi_mode_monitor *monitor,
++					 struct drm_connector *connector)
+ {
+-	struct sunxi_mode_monitor *monitor = container_of(
+-			to_delayed_work(work), struct sunxi_mode_monitor, work);
+-	struct drm_connector *connector;
+-	struct drm_device *drm;
+-	struct drm_display_mode *mode;
+ 	struct sunxi_init_connecting *c;
+-	int modes_count;
+-
+-	if (!monitor || !monitor->is_monitoring)
+-		return;
+-
+-	connector = monitor->connector;
+-	if (!connector || !connector->dev)
+-		goto reschedule;
+-
+-	drm = connector->dev;
++	struct drm_display_mode *mode;
+ 
+-	mutex_lock(&drm->mode_config.mutex);
++	if (!connector->funcs || !connector->funcs->detect)
++		return false;
+ 
+ 	connector->status = connector->funcs->detect(connector, false);
++	if (connector->status != connector_status_connected)
++		return false;
+ 
+-	if (connector->status == connector_status_connected) {
+-		DRM_INFO("%s connection detected\n", connector->name);
++	connector->funcs->fill_modes(connector, 8192, 8192);
++	mode = list_first_entry_or_null(&connector->modes,
++			struct drm_display_mode, head);
++	if (!mode)
++		return false;
+ 
+-		modes_count = connector->funcs->fill_modes(connector, 8192, 8192);
+-		mode = list_first_entry_or_null(&connector->modes,
+-				struct drm_display_mode, head);
+-		if (mode) {
+-			c = kmalloc(sizeof(*c), GFP_KERNEL | __GFP_ZERO);
+-			if (c) {
+-				c->crtc = monitor->crtc;
+-				c->connector = connector;
+-				c->mode = mode;
+-				list_add_tail(&c->list, &monitor->priv->connecting_head);
+-
+-				DRM_INFO("%s: Configuration mode %dx%d@%dHz\n",
+-						connector->name,
+-						mode->hdisplay, mode->vdisplay,
+-						drm_mode_vrefresh(mode));
++	c = kzalloc(sizeof(*c), GFP_KERNEL);
++	if (!c)
++		return false;
+ 
+-				mutex_unlock(&drm->mode_config.mutex);
++	c->crtc = monitor->crtc;
++	c->connector = connector;
++	c->mode = mode;
++	list_add_tail(&c->list, &monitor->priv->connecting_head);
++
++	DRM_INFO("%s: Configuration mode %dx%d@%dHz\n", connector->name,
++			mode->hdisplay, mode->vdisplay,
++			drm_mode_vrefresh(mode));
++	return true;
++}
+ 
+-				monitor->is_monitoring = false;
+-				drm_connector_put(connector);
++static void sunxi_drm_mode_monitor_work_handler(struct work_struct *work)
++{
++	struct sunxi_mode_monitor *monitor = container_of(
++			to_delayed_work(work), struct sunxi_mode_monitor, work);
++	struct drm_connector_list_iter conn_iter;
++	struct drm_connector *connector;
++	struct drm_device *drm = monitor->drm;
++	bool found = false;
+ 
+-				commit_init_connecting(drm);
++	if (!monitor->is_monitoring)
++		return;
+ 
+-				DRM_INFO("%s: Configuration complete\n", connector->name);
+-				return;
+-			}
+-		}
++	mutex_lock(&drm->mode_config.mutex);
++	drm_connector_list_iter_begin(drm, &conn_iter);
++	drm_client_for_each_connector_iter(connector, &conn_iter) {
++		found = sunxi_drm_mode_monitor_check(monitor, connector);
++		if (found)
++			break;
+ 	}
++	drm_connector_list_iter_end(&conn_iter);
+ 	mutex_unlock(&drm->mode_config.mutex);
+ 
+-reschedule:
+-	if (monitor->is_monitoring) {
++	if (found) {
++		monitor->is_monitoring = false;
++		commit_init_connecting(drm);
++		DRM_INFO("Configuration complete\n");
++		return;
++	}
++
++	if (monitor->is_monitoring)
+ 		schedule_delayed_work(&monitor->work,
+ 				msecs_to_jiffies(monitor->check_interval_ms));
+-	}
+ }
+ 
+ static struct sunxi_mode_monitor *sunxi_drm_create_mode_monitor(
+-		struct drm_connector *connector,
++		struct drm_device *drm,
+ 		struct drm_crtc *crtc,
+ 		struct sunxi_drm_pri *priv)
+ {
+ 	struct sunxi_mode_monitor *monitor;
+ 
+-	if (!connector->funcs || !connector->funcs->detect) {
+-		DRM_DEBUG("%s does not have a detect function and does not support hot-plugging.\n",
+-				connector->name);
+-		return NULL;
+-	}
+-
+ 	monitor = kzalloc(sizeof(*monitor), GFP_KERNEL);
+ 	if (!monitor)
+ 		return NULL;
+ 
+-	drm_connector_get(connector);
+-	monitor->connector = connector;
++	monitor->drm = drm;
+ 	monitor->crtc = crtc;
+ 	monitor->priv = priv;
+ 	monitor->check_interval_ms = 100;
+@@ -880,8 +879,8 @@ static void sunxi_drm_start_mode_monitor
+ 	if (!monitor || !monitor->is_monitoring)
+ 		return;
+ 
+-	DRM_INFO("start %s monitor monitoring, interval: %dms\n",
+-			monitor->connector->name, monitor->check_interval_ms);
++	DRM_INFO("no screen connected, start hot-plug monitoring, interval: %dms\n",
++			monitor->check_interval_ms);
+ 	schedule_delayed_work(&monitor->work, 0);
+ }
+ 
+@@ -975,17 +974,9 @@ static int init_connecting(struct drm_de
+ 			mutex_unlock(&drm->mode_config.mutex);
+ 		} else {
+ 			mutex_unlock(&drm->mode_config.mutex);
+-			if (connectors[0]->funcs && connectors[0]->funcs->detect) {
+-				DRM_INFO("%s Not connected, start hot-plug monitoring\n", connectors[0]->name);
+-				pri->mode_monitor = sunxi_drm_create_mode_monitor(
+-						connectors[0], crtcs[0], pri->priv);
+-
+-				if (pri->mode_monitor) {
+-					sunxi_drm_start_mode_monitor(pri->mode_monitor);
+-				}
+-			} else {
+-				DRM_INFO("%s does not support hot-swapping\n", connectors[0]->name);
+-			}
++			pri->mode_monitor = sunxi_drm_create_mode_monitor(
++					drm, crtcs[0], pri->priv);
++			sunxi_drm_start_mode_monitor(pri->mode_monitor);
+ 		}
+ 	}
+ 	return 0;
+@@ -1326,8 +1317,6 @@ static void sunxi_drm_unbind(struct devi
+ 		if (pri->mode_monitor->is_monitoring) {
+ 			pri->mode_monitor->is_monitoring = false;
+ 			cancel_delayed_work_sync(&pri->mode_monitor->work);
+-			if (pri->mode_monitor->connector)
+-				drm_connector_put(pri->mode_monitor->connector);
+ 		}
+ 
+ 		kfree(pri->mode_monitor);
+--- a/bsp/drivers/drm/sunxi_drm_drv.h
++++ b/bsp/drivers/drm/sunxi_drm_drv.h
+@@ -94,7 +94,7 @@ struct sunxi_drm_private {
+ 
+ struct sunxi_mode_monitor {
+ 	struct delayed_work work;
+-	struct drm_connector *connector;
++	struct drm_device *drm;
+ 	struct drm_crtc *crtc;
+ 	struct sunxi_drm_pri *priv;
+ 	int check_interval_ms;

@@ -1,0 +1,48 @@
+From: ijiki16 <ijiki16@freeuni.edu.ge>
+Date: Tue, 22 Dec 2026 13:05:00 +0000
+Subject: drm: sunxi: edp: report DP as connected after reading the sink
+
+The driver reports a DP screen as connected before the plug-in thread
+reads its DPCD and EDID. A modeset in this gap uses the default link
+settings. The first connect then gives a black screen on the text
+console.
+
+Report the connection when the plug-in work is complete.
+---
+--- a/bsp/drivers/drm/sunxi_drm_edp.c
++++ b/bsp/drivers/drm/sunxi_drm_edp.c
+@@ -165,6 +165,7 @@ struct sunxi_drm_edp {
+ 	bool hpd_state_now;
+ 	atomic_t hpd_disconnect_pending;
+ 	bool dpcd_parsed;
++	bool sink_ready;
+ 	/*FIXME:TODO: optimize relate code*/
+ 	bool fps_limit_60;
+ 	/*end FIXME*/
+@@ -4035,6 +4036,9 @@ drm_edp_connector_detect(struct drm_conn
+ 	if (drm_edp->extcon_sink &&
+ 	    atomic_read(&drm_edp->hpd_disconnect_pending))
+ 		return connector_status_disconnected;
++	/* The plug-in work has not read the sink capabilities yet. */
++	if (!READ_ONCE(drm_edp->sink_ready))
++		return connector_status_disconnected;
+ 	return READ_ONCE(drm_edp->hpd_state_now) ? connector_status_connected :
+ 						connector_status_disconnected;
+ }
+@@ -5123,6 +5127,7 @@ static s32 drm_dp_output_plugin(struct s
+ 		edp_core->edid = edid;
+ 	}
+ 
++	WRITE_ONCE(drm_edp->sink_ready, true);
+ 	return RET_OK;
+ }
+ 
+@@ -5133,6 +5138,8 @@ static s32 drm_dp_output_plugout(struct
+ 	struct sunxi_edp_hw_desc *edp_hw = &drm_edp->edp_hw;
+ 	s32 ret;
+ 
++	WRITE_ONCE(drm_edp->sink_ready, false);
++
+ 	edp_core = &drm_edp->edp_core;
+ 	edid = edp_core->edid;
+ 
